@@ -104,6 +104,10 @@ static void draw_pie(HDC dc, RECT area, int year, int month)
         draw_text(dc, area.left + 275, legend_y, area.right - 10, money, DT_RIGHT, COLOR_TEXT);
         legend_y += 28;
     }
+    wchar_t money[48], line[96];
+    money_text(total, money, 48);
+    swprintf(line, 96, L"支出合計  %ls 元", money);
+    draw_text(dc, area.left + 250, legend_y + 8, area.right - 10, line, DT_RIGHT, COLOR_TEXT);
 }
 
 /* ---------- 近六個月收支 ---------- */
