@@ -25,6 +25,8 @@ int  db_query_month(int year, int month, const char *keyword, Record **out);
 /* 某月收入或支出的總和 */
 int  db_month_total(int year, int month, int type, long long *total);
 
+int db_year_total(int year, int type, long long* total);
+
 /* 某月各類別支出（由大到小），回傳類別數，失敗回傳 -1 */
 int  db_category_totals(int year, int month, CategoryTotal *out, int max_count);
 
