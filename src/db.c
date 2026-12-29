@@ -168,6 +168,24 @@ int db_month_total(int year, int month, int type, long long *total)
     sqlite3_finalize(stmt);
     return ok;
 }
+int db_year_total(int year, int type, long long* total)
+{
+    sqlite3_stmt* stmt;
+    char key[16];
+    int ok;
+
+    *total = 0;
+    if (sqlite3_prepare_v2(g_db,
+        "SELECT COALESCE(SUM(amount),0) FROM records"
+        " WHERE substr(date,1,4)=? AND type=?", -1, &stmt, NULL) != SQLITE_OK) return 0;
+    snprintf(key, 16, "%04d", year);
+    sqlite3_bind_text(stmt, 1, key, -1, SQLITE_TRANSIENT);
+    sqlite3_bind_int(stmt, 2, type);
+    ok = sqlite3_step(stmt) == SQLITE_ROW;
+    if (ok) *total = sqlite3_column_int64(stmt, 0);
+    sqlite3_finalize(stmt);
+    return ok;
+}
 
 int db_category_totals(int year, int month, CategoryTotal *out, int max_count)
 {
