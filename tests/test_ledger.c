@@ -77,6 +77,7 @@ static void test_database(void)
     CHECK(db_update(&r));
     CHECK(db_month_total(2026, 12, TYPE_EXPENSE, &total) && total == 200);
     CHECK(db_month_total(2026, 11, TYPE_EXPENSE, &total) && total == 0);
+    CHECK(db_year_total(2026, TYPE_EXPENSE, &total) && total == 200);
     CHECK(db_category_totals(2026, 12, totals, 8) == 1 && totals[0].total == 200);
     CHECK(db_query_month(2026, 12, "沒有這個字", &list) == 0);
     free(list);
